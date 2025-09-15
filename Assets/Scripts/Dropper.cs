@@ -2,10 +2,17 @@ using UnityEngine;
 
 public class Drpğğer : MonoBehaviour
 {
-    float timeToWait = 2f;
+    [SerializeField] float timeToWait = 2f;
+
+    MeshRenderer myMeshRenderer;
+    Rigidbody myRigidbody;
     void Start()
     {
-        
+        myMeshRenderer = GetComponent<MeshRenderer>();
+        myMeshRenderer.enabled = false;
+
+        myRigidbody = GetComponent<Rigidbody>();
+        myRigidbody.useGravity = false;
     }
 
     // Update is called once per frame
@@ -13,7 +20,8 @@ public class Drpğğer : MonoBehaviour
     {
         if (Time.time > timeToWait)
         {
-            Debug.Log("Lookout Below!");
+            myRigidbody.useGravity = true;
+            myMeshRenderer.enabled = true;
         }
         
     }
